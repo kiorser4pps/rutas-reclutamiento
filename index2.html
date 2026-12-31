@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transporte a tu entrevista SC01</title>
+<meta name="theme-color" content="#0b0b0f">
+<meta name="claude:search" content="Página para que un candidato elija el día y la parada del transporte a su entrevista. En tres pasos elige día, zona en un mapa en vivo y parada en una línea de tiempo, y recibe un pase de abordar estilo wallet como imagen para enviar por WhatsApp con la ubicación de su parada. Parecido a un boleto digital o pase de abordar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:#0b0b0f;--gold:#f5c33b;--blue:#2f6bff;--bg:light-dark(#f5f6f8,#08080b);--card:light-dark(#fff,#15161c);--tx:light-dark(#0b0b0f,#eef0fa);--mute:light-dark(#6b6e7a,#a2a5b1);--line:light-dark(#e5e6eb,#2a2b35);--soft:light-dark(#f1f2f5,#1d1e26);--gsoft:light-dark(#fff5d6,#3a3214);--sh:0 1px 2px rgb(10 10 15/.06),0 8px 24px rgb(10 10 15/.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16.5px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:inherit;line-height:1.1;margin:0;letter-spacing:-.025em}
+button,input{font:inherit;font-size:17px;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible,g:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding:28px 0 84px}
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,rgb(245 195 59/.28),transparent)}
+.hero::after{content:"";position:absolute;width:420px;height:420px;left:-200px;bottom:-260px;border-radius:50%;background:radial-gradient(closest-side,rgb(47 107 255/.35),transparent)}
+.w{max-width:600px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#d4d6de;border:1px solid rgb(255 255 255/.16);padding:6px 12px;border-radius:99px;background:rgb(255 255 255/.05)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.code-badge{font-weight:800;font-size:14px;color:var(--ink);background:var(--gold);padding:6px 12px;border-radius:10px}
+.hero h1{font-size:clamp(34px,9vw,50px);font-weight:800;margin:26px 0 10px}
+.hero p{margin:0;color:#c7c9d1;font-size:17px;max-width:36ch}
+.route{display:block;width:100%;height:auto;margin-top:26px;overflow:visible}
+.mover{offset-path:path("M8 40 C120 6 200 70 300 36 S480 8 592 34");animation:move 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes move{from{offset-distance:0%}to{offset-distance:100%}}
+</style>
+<header class="hero">
+ <div class="w">
+  <div class="brand"><span class="chip"><i></i>Transporte sin costo</span><span class="code-badge" id="cedisBadge">SC01</span></div>
+  <h1>Tu viaje a la entrevista</h1>
+  <p>Elige tu día y tu parada. Te damos la hora exacta en que pasa la unidad.</p>
+  <svg class="route" viewBox="0 0 600 60" aria-hidden="true">
+   <path d="M8 40 C120 6 200 70 300 36 S480 8 592 34" fill="none" stroke="rgb(255 255 255/.18)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>
+   <g fill="#0b0b0f" stroke-width="3"><circle cx="8" cy="40" r="6" stroke="#2f6bff"/><circle cx="210" cy="44" r="6" stroke="#f5c33b"/><circle cx="400" cy="20" r="6" stroke="#8ecbff"/></g>
+   <circle cx="592" cy="34" r="9" fill="#f5c33b"/>
+   <circle class="mover" r="5" fill="#fff"/>
+  </svg>
+ </div>
+</header>
+
+<style>
+.prog{position:sticky;top:10px;z-index:5;margin-top:-56px}
+.pbox{background:light-dark(rgb(255 255 255/.92),rgb(21 22 28/.92));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:14px 16px}
+.track{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:13px;color:var(--mute)}
+.st b{display:block;height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden;font-size:0}
+.st b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--blue),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.st.on b::after{transform:none}
+.st.on{color:var(--tx)}
+.st.now{color:var(--tx);font-weight:700}
+.fill{display:none}
+</style>
+<nav class="prog" aria-label="Avance">
+ <div class="w"><div class="pbox"><div class="track" id="track"><span class="fill" id="fill"></span>
+  <div class="st" id="p1"><b>1</b>1 · Tus datos</div><div class="st" id="p2"><b>2</b>2 · Día</div><div class="st" id="p3"><b>3</b>3 · Parada</div>
+ </div></div></div>
+</nav>
+
+<style>
+main{padding:40px 0 64px}
+.step{display:none}.step.on{display:block;animation:up .4s cubic-bezier(.2,.8,.2,1)}
+.step h2{font-size:clamp(26px,6.5vw,32px);font-weight:800}
+.hint{color:var(--mute);margin:8px 0 22px}
+label{display:block;font-weight:600;font-size:14px;margin:18px 0 8px}
+input{width:100%;min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:17px;box-shadow:0 1px 2px rgb(10 10 15/.04);transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgb(245 195 59/.22);outline:none}
+input::placeholder{color:var(--mute);opacity:.7}
+.go{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;margin-top:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,box-shadow .2s;box-shadow:0 8px 20px rgb(47 107 255/.32)}
+.go::after{content:"→";color:var(--gold);font-size:20px}
+.go:hover{transform:translateY(-1px)}.go:active{transform:scale(.99)}
+.back{background:none;border:0;color:var(--mute);min-height:44px;padding:0;margin-top:16px;cursor:pointer;font-weight:600}
+.qhead{display:flex;align-items:center;justify-content:space-between;margin:10px 0 18px}
+.eta{font-size:13px;font-weight:600;color:var(--mute);background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:99px}
+.qdots{display:flex;gap:6px}.qdots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .35s,background .35s}.qdots i.on{width:26px;background:var(--blue)}
+.answers{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.ans{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;cursor:pointer;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+.ans::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px}
+.ans small{color:var(--mute);font-weight:500}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.q{display:none}.q.on{display:block;animation:up .4s cubic-bezier(.2,.8,.2,1)}
+.field{position:relative;display:flex;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s,transform .2s;box-shadow:0 1px 2px rgb(10 10 15/.04)}
+.field:focus-within{border-color:var(--blue);box-shadow:0 0 0 5px rgb(47 107 255/.14)}
+.field input{border:0;background:none;box-shadow:none;min-height:66px;font-size:21px;font-weight:600;padding:0 52px 0 18px}
+.field input:focus{box-shadow:none}
+.field .pre{padding-inline-start:18px;font-size:21px;font-weight:700;color:var(--mute)}
+.field .pre+input{padding-inline-start:10px}
+.field .ok{position:absolute;right:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1fa95a;color:#fff;font-weight:800;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.field.valid{border-color:#1fa95a}.field.valid .ok{transform:scale(1)}
+.field.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mini{font-size:14px;color:var(--mute);margin:10px 2px 0;font-weight:600;min-height:1.4em}
+.meter{height:6px;border-radius:6px;background:var(--line);margin-top:12px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .25s}
+.search input{font-size:18px;min-height:58px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip2{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,color .2s;animation:up .3s backwards}
+.chip2:hover{transform:translateY(-2px);border-color:var(--blue)}
+.chip2.sel{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.04)}
+.chip2.other{border-style:dashed;color:var(--mute)}
+.more{margin-top:18px;animation:up .35s}
+.pick{margin:0;padding:12px 14px;border-radius:14px;background:var(--gsoft);color:light-dark(#5b4708,#f1dc9c);font-weight:600}
+.go:disabled{opacity:.45;box-shadow:none;cursor:not-allowed;transform:none}
+.opt-l{color:var(--mute);font-weight:500}
+.exact{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
+.exact summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--blue);min-height:28px}
+.near{margin:0 0 18px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.near h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+.near .opt{margin-top:10px;border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.near .badge{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--blue);padding:2px 8px;border-radius:99px;margin-inline-end:6px}
+.near .dist{font-weight:700;color:var(--tx)}
+.err{color:#d6455d;font-weight:600;min-height:1.5em;margin:10px 0 0;font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:start;cursor:pointer;box-shadow:0 1px 2px rgb(10 10 15/.04);transition:transform .18s,border-color .18s,box-shadow .18s;animation:up .35s backwards}
+.opt:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:light-dark(#cfd1d8,#3a3b47)}
+.opt:active{transform:scale(.99)}
+.opt b{font-weight:700;font-size:17px}
+.opt small{display:block;color:var(--mute);font-size:14px;font-weight:500}
+.opt.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgb(47 107 255/.22)}
+</style>
+<main class="w">
+<style>
+.cedis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ced{flex-direction:column;align-items:flex-start;gap:6px;min-height:150px;padding:20px;position:relative;overflow:hidden}
+.ced .cn{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ced .tg{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#d7f5e3;color:#137a3c}
+.ced .tg.soon{background:var(--gsoft);color:light-dark(#8a6a06,#f1dc9c)}
+.ced::after{content:"→";position:absolute;right:18px;bottom:14px;font-size:24px;color:var(--blue);transition:transform .2s}
+.ced:hover::after{transform:translateX(4px)}
+.ced.main{background:var(--ink);color:#fff;border-color:var(--ink)}.ced.main small{color:#c7c9d1}.ced.main::after{color:var(--gold)}
+:root[data-theme=dark] .ced.main{background:#1d2a5c;border-color:#2f6bff}
+.wip{text-align:center;padding:20px 0}
+.sticker{width:190px;height:190px;margin:0 auto 10px;display:block;animation:wob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.wip h2{font-size:clamp(26px,7vw,34px)}
+.wip .emo{font-size:40px;line-height:1;margin:6px 0 4px}
+</style>
+ <section class="step" id="s0">
+  <h2>¿A qué CEDIS quieres ir?</h2>
+  <p class="hint">Elige el centro para ver sus rutas de reclutamiento.</p>
+  <div class="cedis" id="cedis">
+   <button type="button" class="opt ced main" data-c="SC01"><span class="tg">Rutas disponibles</span><span class="cn">SC01</span><small>Peral · 5 rutas, de 8:00 am a 3:00 pm</small></button>
+   <button type="button" class="opt ced" data-c="XEM03"><span class="tg soon">Muy pronto</span><span class="cn">XEM03</span><small>Rutas en preparación</small></button>
+  </div>
+ </section>
+
+ <section class="step" id="s7">
+  <div class="wip">
+   <svg class="sticker" viewBox="0 0 200 200" aria-hidden="true">
+    <ellipse cx="100" cy="178" rx="70" ry="10" fill="rgb(10 10 15/.12)"/>
+    <rect x="34" y="160" width="132" height="18" rx="6" fill="#0b0b0f"/>
+    <path d="M100 24 L150 162 H50 Z" fill="#ff8a1f" stroke="#0b0b0f" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M84 70 H116 L124 94 H76 Z" fill="#fff"/><path d="M68 116 H132 L140 140 H60 Z" fill="#fff"/>
+    <circle cx="88" cy="104" r="6" fill="#0b0b0f"/><circle cx="112" cy="104" r="6" fill="#0b0b0f"/>
+    <circle cx="90" cy="102" r="2" fill="#fff"/><circle cx="114" cy="102" r="2" fill="#fff"/>
+    <path d="M90 120 Q100 129 110 120" fill="none" stroke="#0b0b0f" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="78" cy="118" r="5" fill="#ff5a7a" opacity=".6"/><circle cx="122" cy="118" r="5" fill="#ff5a7a" opacity=".6"/>
+    <path d="M70 34 Q100 6 130 34 Z" fill="#f5c33b" stroke="#0b0b0f" stroke-width="5" stroke-linejoin="round"/><rect x="62" y="32" width="76" height="9" rx="4" fill="#f5c33b" stroke="#0b0b0f" stroke-width="4"/>
+    <g transform="translate(150 52) rotate(30)"><rect x="-5" y="0" width="10" height="44" rx="4" fill="#2f6bff" stroke="#0b0b0f" stroke-width="3"/><path d="M-12 -2 a12 12 0 1 1 24 0 l-6 6 h-12z" fill="#c7c9d1" stroke="#0b0b0f" stroke-width="3"/></g>
+   </svg>
+   <div class="emo" aria-hidden="true">🚧</div>
+   <h2>Disculpa las molestias</h2>
+   <p class="hint" style="max-width:34ch;margin:10px auto 22px">Estamos trabajando en las rutas de <b>XEM03</b>. Muy pronto podrás elegir aquí tu parada.</p>
+   <button type="button" class="go" id="toSC01">Ver rutas de SC01</button>
+   <button type="button" class="back" data-back="0" style="width:100%">← Elegir otro CEDIS</button>
+  </div>
+ </section>
+
+ <section class="step" id="s1">
+  <div class="qhead"><span class="eta">Menos de 1 minuto</span><div class="qdots" aria-hidden="true"><i id="d1" class="on"></i><i id="d2"></i><i id="d3"></i></div></div>
+  <div class="answers" id="answers"></div>
+  <form id="f1" novalidate autocomplete="on">
+   <div class="q on" id="q1">
+    <h2>¿Cómo te llamas?</h2>
+    <p class="hint">Nombre y apellido, para apartar tu lugar en la unidad.</p>
+    <div class="field" id="fnm"><input id="nm" autocomplete="name" placeholder="Escribe aquí tu nombre" enterkeyhint="next" aria-label="Nombre completo"><span class="ok" aria-hidden="true">✓</span></div>
+    <p class="mini" id="m1">&nbsp;</p>
+    <button type="button" class="go" id="n1" disabled>Siguiente</button>
+   </div>
+   <div class="q" id="q2">
+    <h2 id="q2t">¿A qué número te escribimos?</h2>
+    <p class="hint">Ahí te llega tu pase de abordar por WhatsApp.</p>
+    <div class="field" id="ftel"><span class="pre">+52</span><input id="tel" inputmode="numeric" autocomplete="tel-national" placeholder="55 1234 5678" maxlength="12" enterkeyhint="next" aria-label="Celular a 10 dígitos"><span class="ok" aria-hidden="true">✓</span></div>
+    <div class="meter" aria-hidden="true"><i id="telbar"></i></div>
+    <p class="mini" id="m2">Faltan 10 dígitos</p>
+    <button type="button" class="go" id="n2" disabled>Siguiente</button>
+   </div>
+   <div class="q" id="q3">
+    <h2>¿De dónde nos visitas?</h2>
+    <p class="hint">Toca tu municipio y te sugerimos las 3 paradas más cercanas.</p>
+    <div class="field search"><input id="mun" type="search" autocomplete="off" placeholder="Busca tu municipio" aria-label="Municipio"></div>
+    <div class="chips" id="chips"></div>
+    <div class="more" id="more" hidden>
+     <p class="pick" id="pickTxt"></p>
+     <label for="col">¿En qué colonia? <span class="opt-l">(opcional)</span></label><input id="col" autocomplete="off" placeholder="Ej. San Juan">
+     <details class="exact"><summary>Usar mi ubicación exacta de Google Maps</summary>
+      <p class="hint" style="margin:8px 0 8px">Abre Google Maps, mantén presionado tu domicilio, copia las coordenadas que aparecen y pégalas aquí.</p>
+      <input id="geo" autocomplete="off" inputmode="decimal" placeholder="19.7461, -99.1820"></details>
+    </div>
+    <p class="err" id="e1"></p>
+    <button class="go" type="submit" id="n3" disabled>Ver mis paradas</button>
+   </div>
+  </form>
+  <button class="back" type="button" data-back="0">← Cambiar de CEDIS</button>
+ </section>
+
+<style>
+.days{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.day{flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:104px;text-align:center}
+.day small{text-transform:capitalize;font-weight:600}
+.day b{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.day span{font-size:13px;color:var(--mute);font-weight:600}
+.day:first-child small{color:var(--blue);font-weight:700}
+:root[data-theme=dark] .day:first-child small{color:#7fa4ff}
+</style>
+ <section class="step" id="s2">
+  <h2>¿Qué día es tu entrevista?</h2>
+  <p class="hint">Elige el día que te indicó tu reclutador.</p>
+  <div class="opts days" id="days"></div>
+  <button class="back" data-back="1">← Regresar</button>
+ </section>
+
+<style>
+.mapbox{border-radius:20px;overflow:hidden;background:#0b0b0f;margin-bottom:12px;box-shadow:var(--sh)}
+#gmap{display:block;width:100%;height:min(52vh,420px);min-height:280px;border:0;margin-top:12px;background:#e9e6df}
+#map .pt{cursor:pointer}
+#map text{font-family:"Plus Jakarta Sans",sans-serif;fill:#fff;paint-order:stroke;stroke:#0b0b0f;stroke-width:6px}
+.pulse{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{transform:scale(.6);opacity:.7}to{transform:scale(2.2);opacity:0}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 16px 14px;font-size:13px;color:#c7c9d1;font-weight:600}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-inline-end:6px;vertical-align:1px}
+.live{display:flex;align-items:center;gap:10px;padding:14px 16px 0;color:#fff;font-weight:700;font-size:14.5px}
+.live i{flex:none;width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgb(61 220 132/.7);animation:ring 1.8s infinite}
+.live.off i{background:#6b6e7a;animation:none}
+.live small{display:block;color:#a2a5b1;font-weight:500;font-size:12.5px}
+@keyframes ring{to{box-shadow:0 0 0 10px rgb(61 220 132/0)}}
+.zones{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.zone{flex-direction:column;align-items:flex-start;gap:4px;min-height:92px;position:relative;overflow:hidden}
+.zone .sw{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent);margin-bottom:6px}
+.zone.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
+.tl{position:relative;padding-inline-start:26px;margin-top:22px}
+.tl::before{content:"";position:absolute;left:9px;top:46px;bottom:34px;width:2px;border-radius:2px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 30%,transparent))}
+.tl .opt{position:relative}
+.tl .opt::before{content:"";position:absolute;left:-23px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c)}
+.tl .opt.sel::before{background:var(--c)}
+.tm{font-weight:800;font-size:18px;white-space:nowrap;background:var(--soft);padding:6px 10px;border-radius:10px;letter-spacing:-.01em}
+.tlh{font-weight:600;font-size:14px;color:var(--mute);margin:0}
+.sedeH{margin-top:12px;font-weight:600;font-size:14px;color:var(--mute)}
+</style>
+ <section class="step" id="s3">
+  <h2>¿Dónde te queda más cerca?</h2>
+  <p class="hint">Elige tu zona y revisa tu parada en el mapa.</p>
+  <div id="near"></div>
+  <div class="mapbox"><div class="live" id="live"></div><iframe id="gmap" title="Mapa de paradas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+   <div class="legend" id="legend" hidden></div></div>
+  <button class="back" id="allZ" hidden style="margin:0 0 10px">↺ Ver todas las zonas</button>
+  <div class="opts zones" id="zones"></div>
+  <div id="stops"></div>
+  <button class="back" data-back="2">← Regresar</button>
+ </section>
+
+<style>
+.pass{border-radius:24px;background:var(--card);box-shadow:0 20px 50px rgb(10 10 15/.18);overflow:hidden}
+.pass .top{background:linear-gradient(135deg,#0b0b0f 40%,#13306f);color:#fff;padding:22px 22px 26px;position:relative;overflow:hidden}
+.pass .top::after{content:"";position:absolute;width:240px;height:240px;right:-80px;top:-110px;border-radius:50%;background:rgb(245 195 59/.07)}
+.pass .top small{color:#c7c9d1;font-weight:600}
+.big{font-weight:800;font-size:clamp(54px,15vw,72px);line-height:1;color:var(--gold);margin:8px 0;letter-spacing:-.04em}
+.pass .top .pl{font-weight:700;font-size:20px}
+.cut{position:relative;height:0;border-top:2px dashed var(--line);margin:0 22px}
+.cut::before,.cut::after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.cut::before{left:-36px}.cut::after{right:-36px}
+.pass dl{margin:0;padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pass dt{color:var(--mute);font-size:13px;font-weight:600}.pass dd{margin:2px 0 0;font-weight:700}
+.code{display:flex;align-items:center;gap:14px;padding:0 22px 20px}
+.code svg{width:72px;height:72px;flex:none;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--line)}
+.code p{margin:0;color:var(--mute);font-size:14px;font-weight:600}.code b{display:block;color:var(--tx);font-size:18px;letter-spacing:.02em}
+.count{display:inline-block;margin-top:12px;background:var(--gold);color:var(--ink);font-weight:700;font-size:13.5px;padding:5px 12px;border-radius:99px}
+.passimg{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 20px 50px rgb(10 10 15/.18);animation:up .5s;-webkit-touch-callout:default}
+.how{margin:22px 0 0;padding:16px 18px 16px 38px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px rgb(10 10 15/.04)}
+.how li+li{margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:14px;font-weight:700;text-decoration:none;margin-top:12px;border:1px solid var(--line);color:var(--tx);background:var(--card);box-shadow:0 1px 2px rgb(10 10 15/.04)}
+.btn.wa{background:#1fa95a;border-color:#1fa95a;color:#fff;box-shadow:0 8px 20px rgb(31 169 90/.28)}
+.tips{margin:20px 0 0;padding:16px 18px 16px 38px;border-radius:16px;background:var(--gsoft);color:light-dark(#5b4708,#f1dc9c);font-weight:500}
+.sheet{position:fixed;inset:0;z-index:30;background:rgb(10 10 15/.55);display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:fadeIn .2s}
+.sheet[hidden]{display:none}
+.sheetbox{width:100%;max-width:520px;background:var(--card);border-radius:24px;padding:24px 20px 16px;box-shadow:0 20px 60px rgb(0 0 0/.3);animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.sheetbox h3{margin:0;font-size:22px;letter-spacing:-.02em}
+@keyframes fadeIn{from{opacity:0}}
+.bye{text-align:center;padding:30px 0 10px}
+.okc{width:96px;height:96px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:#1fa95a;color:#fff;font-size:48px;font-weight:800;box-shadow:0 0 0 12px rgb(31 169 90/.15);animation:pop2 .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop2{from{transform:scale(.4);opacity:0}}
+.bye h2{font-size:clamp(30px,8vw,40px)}
+.big2{font-size:24px;font-weight:800;color:var(--blue);margin:6px 0 12px}
+.bye .hint{max-width:40ch;margin-inline:auto}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-12px;width:7px;height:12px;border-radius:2px;animation:fall 2.6s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.8}}
+</style>
+ <section class="step" id="s5"></section>
+ <section class="step" id="s6"></section>
+</main>
+<div class="conf" id="conf" aria-hidden="true"></div>
+
+<script>
+{
+/* ====== DATOS QUE SE PUEDEN CAMBIAR ====== */
+const SEDE='SC01';
+const WHATSAPP='525659546090';  // número del reclutador con lada
+const DIAS_SEMANA=[1,2,3,4,5,6]; // 0 domingo … 6 sábado
+const DIAS_ADELANTE=7;
+const COLORES={'Zumpango':'#2f6bff','Tepotzotlán':'#f5c33b','Teoloyucan – Coyotepec':'#8ecbff','Cuautitlán – San Mateo':'#ec4899'};
+const SEDE_COORD=[19.7045323,-99.1856798];
+const P=(id,name,time,route,kind,lat,lon)=>({id,name,time,route,kind,lat,lon,map:`https://www.google.com/maps/search/?api=1&query=${lat},${lon}`});
+const PARADAS=[
+ P('z01','Zumpango Town Center','08:00','Zumpango','Subida',19.7880921,-99.0561372),
+ P('z02','Coppel Zumpango','08:30','Zumpango','Subida',19.7969844,-99.1031554),
+ P('z03','Jaltenco Centro','08:50','Zumpango','Subida',19.7522731,-99.0938322),
+ P('z04','OXXO Herdez','09:15','Zumpango','Subida',19.7510574,-99.1304837),
+ P('z05','Bomberos Álamos','09:30','Zumpango','Subida',19.7257416,-99.1386798),
+ P('z06','Presidencia Melchor Ocampo','10:00','Zumpango','Subida',19.7102295,-99.142695),
+ P('t01','Puente Grande (OXXO)','10:45','Tepotzotlán','Subida',19.7083086,-99.193086),
+ P('t02','Jugos del Valle','11:00','Tepotzotlán','Subida',19.7123325,-99.2093649),
+ P('t03','Monumento a Benito Juárez','11:15','Tepotzotlán','Subida',19.7164325,-99.2230237),
+ P('q01','Suburbano Cuautitlán','10:50','Cuautitlán – San Mateo','Subida',19.6672396,-99.1757415),
+ P('q02','Gasolinera San Roque – Galaxia','11:00','Cuautitlán – San Mateo','Subida',19.685945,-99.1752047),
+ P('q03','Iglesia de San Mateo Ixtacalco','11:15','Cuautitlán – San Mateo','Subida',19.7004207,-99.1763006),
+ P('c01','Gasolinera Ánimas','11:50','Teoloyucan – Coyotepec','Subida',19.7427175,-99.1993262),
+ P('c02','Centro Teoloyucan','12:00','Teoloyucan – Coyotepec','Subida',19.7460088,-99.1819842),
+ P('c03','Presidencia de Coyotepec','12:50','Teoloyucan – Coyotepec','Subida',19.7752989,-99.2082231),
+ P('c04','Centro Teoloyucan','13:30','Teoloyucan – Coyotepec','Regreso',19.7460088,-99.1819842),
+ P('c05','Gasolinera Ánimas','13:40','Teoloyucan – Coyotepec','Regreso',19.7427175,-99.1993262),
+ P('c06','Puente Grande (OXXO)','14:00','Teoloyucan – Coyotepec','Regreso',19.7083086,-99.193086)
+];
+/* ========================================= */
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap};
+const minus=(t,n)=>{let[h,m]=t.split(':').map(Number);m=h*60+m-n;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const A={};let step=1;
+
+function go(n){step=n;document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',s.id==='s'+n));
+ const k=n===0||n===7?0:Math.min(n,3);for(let i=1;i<=3;i++){$('p'+i).classList.toggle('on',i<=k);$('p'+i).classList.toggle('now',i===k&&n<5)}
+ $('fill').style.width=(n>=5&&n!==7?66.67:Math.max(0,k-1)*33.33)+'%';
+ scrollTo({top:0,behavior:reduce?'auto':'smooth'});save()}
+function save(){try{sessionStorage.setItem('cand',JSON.stringify({A,step}))}catch(e){}}
+const stagger=el=>[...el.querySelectorAll('.opt')].forEach((b,i)=>b.style.animationDelay=(i*55)+'ms');
+
+
+/* paso 1: municipios con su centro aproximado */
+const MUNICIPIOS=[['Zumpango',19.7967,-99.0997],['Jaltenco',19.7517,-99.0919],['Nextlalpan',19.7389,-99.0767],['Tecámac',19.7128,-98.9686],['Melchor Ocampo',19.7083,-99.1447],['Tultepec',19.685,-99.1281],['Cuautitlán',19.67,-99.1792],['Cuautitlán Izcalli',19.65,-99.215],['Teoloyucan',19.7447,-99.1814],['Coyotepec',19.7769,-99.2061],['Tepotzotlán',19.7144,-99.2236],['Huehuetoca',19.8344,-99.2033],['Tultitlán',19.645,-99.1694],['Coacalco',19.6311,-99.11],['Tonanitla',19.6878,-99.0544],['Tequixquiac',19.9097,-99.1419],['Hueypoxtla',19.9139,-99.0778],['Apaxco',19.975,-99.1717],['Ecatepec',19.6011,-99.0525],['Nicolás Romero',19.6219,-99.3131],['Villa del Carbón',19.7275,-99.4644],['Tizayuca, Hidalgo',19.8381,-98.9811]];
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+/* paso 1 conversacional: una pregunta a la vez */
+let q=1;
+const first=()=>$('nm').value.trim().split(/\s+/)[0]||'';
+const nameOk=()=>$('nm').value.trim().split(/\s+/).filter(w=>w.length>1).length>=2;
+const telD=()=>$('tel').value.replace(/\D/g,'').slice(0,10);
+function showQ(n){q=n;['q1','q2','q3'].forEach((id,i)=>$(id).classList.toggle('on',i+1===n));for(let i=1;i<=3;i++)$('d'+i).classList.toggle('on',i<=n);
+ const a=[];if(n>1&&nameOk())a.push(`<button type="button" class="ans" data-q="1">${esc($('nm').value.trim())}</button>`);
+ if(n>2&&telD().length===10)a.push(`<button type="button" class="ans" data-q="2">${esc($('tel').value)} <small>WhatsApp</small></button>`);
+ $('answers').innerHTML=a.join('');
+ if(n===2)$('q2t').textContent=`Mucho gusto, ${first()}. ¿A qué número te escribimos?`;
+ if(n===3)drawChips();
+ const f={1:'nm',2:'tel',3:'mun'}[n];setTimeout(()=>{if(matchMedia('(hover:hover)').matches||n>1)$(f).focus({preventScroll:true})},250)}
+$('answers').onclick=e=>{const b=e.target.closest('[data-q]');if(b)showQ(+b.dataset.q)};
+function checkName(){const ok=nameOk();$('fnm').classList.toggle('valid',ok);$('n1').disabled=!ok;
+ $('m1').innerHTML=ok?`¡Hola, ${esc(first())}! Toca Siguiente.`:$('nm').value.trim()?'Agrega también tu apellido.':'&nbsp;'}
+$('nm').addEventListener('input',checkName);
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(nameOk())showQ(2);else{$('fnm').classList.remove('shake');void $('fnm').offsetWidth;$('fnm').classList.add('shake')}}});
+$('n1').onclick=()=>showQ(2);
+let telT;
+function checkTel(){const d=telD();$('tel').value=d.replace(/^(\d{0,2})(\d{0,4})(\d{0,4}).*/,(m,a,b,c)=>[a,b,c].filter(Boolean).join(' '));
+ const ok=d.length===10;$('ftel').classList.toggle('valid',ok);$('n2').disabled=!ok;$('telbar').style.width=d.length*10+'%';
+ $('m2').textContent=ok?'¡Perfecto! Seguimos…':d.length?`Faltan ${10-d.length} dígito${10-d.length===1?'':'s'}`:'Faltan 10 dígitos';
+ clearTimeout(telT);if(ok)telT=setTimeout(()=>{if(q===2&&telD().length===10)showQ(3)},700)}
+$('tel').addEventListener('input',checkTel);
+$('tel').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(telD().length===10)showQ(3)}});
+$('n2').onclick=()=>showQ(3);
+let picked='';
+function drawChips(){const t=norm($('mun').value);
+ const list=MUNICIPIOS.filter(m=>!t||norm(m[0]).includes(t)).slice(0,t?12:10);
+ $('chips').innerHTML=list.map((m,i)=>`<button type="button" class="chip2${picked===m[0]?' sel':''}" data-m="${esc(m[0])}" style="animation-delay:${i*30}ms">${esc(m[0])}</button>`).join('')
+  +(!t&&!picked?`<button type="button" class="chip2 other" data-all="1">Ver todos</button>`:'')
+  +`<button type="button" class="chip2 other${picked==='Otro municipio'?' sel':''}" data-m="Otro municipio">Otro municipio</button>`}
+function pick(name){picked=name;$('mun').value=name;drawChips();$('more').hidden=false;$('n3').disabled=false;$('e1').textContent='';
+ $('pickTxt').textContent=name==='Otro municipio'?'Sin problema: te mostramos todas las paradas para que elijas.':`Perfecto, buscamos las paradas más cercanas a ${name}.`;
+ $('more').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.all){$('chips').innerHTML=MUNICIPIOS.map(m=>`<button type="button" class="chip2" data-m="${esc(m[0])}">${esc(m[0])}</button>`).join('')+`<button type="button" class="chip2 other" data-m="Otro municipio">Otro municipio</button>`;return}pick(b.dataset.m)};
+$('mun').addEventListener('input',()=>{const m=MUNICIPIOS.find(x=>norm(x[0])===norm($('mun').value));if(m)pick(m[0]);else{picked='';$('n3').disabled=!$('mun').value.trim()&&!$('geo').value.trim();drawChips();$('n3').disabled=true;$('more').hidden=true}});
+$('geo').addEventListener('input',()=>{if($('geo').value.trim())$('n3').disabled=false});
+
+function parseGeo(t){const m=String(t).match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{2,3}\.\d{3,})/);if(!m)return null;const lat=+m[1],lon=+m[2];return lat>14&&lat<33&&lon<-86&&lon>-118?{lat,lon}:null}
+const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+$('f1').onsubmit=e=>{e.preventDefault();const nm=$('nm').value.trim(),tel=$('tel').value.replace(/\D/g,'').slice(-10),mun=$('mun').value.trim(),geoT=$('geo').value.trim();
+ if(nm.split(/\s+/).length<2){$('e1').textContent='Escribe tu nombre y apellido.';return}
+ if(tel.length!==10){$('e1').textContent='Revisa tu celular: deben ser 10 dígitos.';return}
+ const m=MUNICIPIOS.find(x=>norm(x[0])===norm(mun)),g=geoT?parseGeo(geoT):null;
+ if(!m&&norm(mun)!=='otro municipio'&&!g){$('e1').textContent='Elige tu municipio de la lista.';return}
+ if(geoT&&!g){$('e1').textContent='No reconocimos tu ubicación. Pega las coordenadas, por ejemplo 19.7461, -99.1820, o deja ese campo vacío.';return}
+ $('e1').textContent='';A.name=nm;A.tel=tel;A.mun=m?m[0]:mun;A.col=$('col').value.trim();
+ A.home=g?{...g,exact:true}:m?{lat:m[1],lon:m[2],exact:false}:null;
+ if(A.home&&km(A.home,{lat:SEDE_COORD[0],lon:SEDE_COORD[1]})>60)A.home=null;
+ go(2);stagger($('days'))};
+
+/* paso 2 */
+const days=[];for(let i=0,d=new Date();days.length<DIAS_ADELANTE&&i<30;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(DIAS_SEMANA.includes(x.getDay()))days.push(x)}
+$('days').innerHTML=days.map((d,i)=>{const lbl=i===0&&ymd(d)===ymd(new Date())?'hoy':DN[d.getDay()];return `<button class="opt day" data-d="${ymd(d)}" data-t="${lbl} ${d.getDate()} ${MN[d.getMonth()]}"><small>${lbl}</small><b>${d.getDate()}</b><span>${MN[d.getMonth()]}</span></button>`}).join('');
+$('days').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;A.date=b.dataset.d;A.dateTxt=b.dataset.t;go(3);drawZones();stagger($('zones'))};
+
+/* paso 3: mapa con coordenadas reales */
+const ups=PARADAS.filter(p=>p.kind==='Subida');
+const zonas=[...new Set(ups.map(p=>p.route))];
+const W=600,H=380,PAD=48,K=Math.cos(19.75*Math.PI/180);
+let xy;
+function proj(list){const lats=[...list.map(p=>p.lat),SEDE_COORD[0]],lons=[...list.map(p=>p.lon),SEDE_COORD[1]];
+ const minX=Math.min(...lons)*K,maxX=Math.max(...lons)*K,minY=Math.min(...lats),maxY=Math.max(...lats);
+ const sc=Math.min((W-2*PAD)/Math.max(maxX-minX,.004),(H-2*PAD)/Math.max(maxY-minY,.004)),ox=(W-(maxX-minX)*sc)/2,oy=(H-(maxY-minY)*sc)/2;
+ xy=(lat,lon)=>[ox+(lon*K-minX)*sc,H-oy-(lat-minY)*sc]}
+$('legend').innerHTML=zonas.map(z=>`<span style="--c:${COLORES[z]||'#999'}">${esc(z)}</span>`).join('')+`<span style="--c:#f5c33b">Sede ${esc(SEDE)}</span>`;
+const GMID='19KzVnZLzXPWXVAui1Xe4yaS7b3j-uXU';let lastSrc='';
+function drawMap(){
+ let pts,z;const st=A.pick&&PARADAS.find(p=>p.id===A.pick);
+ if(st){pts=[st];z=16}
+ else if(A.zone){pts=ups.filter(p=>p.route===A.zone);z=A.zone==='Zumpango'?11:13}
+ else{pts=A.home?[...ups,A.home]:ups;z=11}
+ const la=pts.map(p=>p.lat),lo=pts.map(p=>p.lon),c=[(Math.min(...la)+Math.max(...la))/2,(Math.min(...lo)+Math.max(...lo))/2];
+ const src=`https://www.google.com/maps/d/embed?mid=${GMID}&ll=${c[0].toFixed(5)},${c[1].toFixed(5)}&z=${z}`;
+ if(src!==lastSrc){$('gmap').src=src;lastSrc=src}
+}
+function pickFromMap(id){const p=PARADAS.find(q=>q.id===id);const changed=A.zone!==p.route;A.zone=p.route;A.pick=p.id;drawZones();if(changed)stagger($('stops'));
+ const b=$('stops').querySelector(`[data-s="${p.id}"]`);if(b)b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+
+
+/* unidades en vivo según horario (estimado, no GPS): una por ruta */
+const tm=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const SEDEP={lat:SEDE_COORD[0],lon:SEDE_COORD[1],name:'la sede '+SEDE};
+const PATHS=zonas.map(z=>{const o=ups.filter(p=>p.route===z).map(p=>({...p,t:tm(p.time)}));o.push({...SEDEP,t:o[o.length-1].t+25});return{z,o}});
+const t2s=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
+function nowState(){const d=new Date(),n=d.getHours()*60+d.getMinutes()+d.getSeconds()/60;
+ const start=Math.min(...PATHS.map(p=>p.o[0].t)),end=Math.max(...PATHS.map(p=>p.o.at(-1).t));
+ if(!DIAS_SEMANA.includes(d.getDay()))return{off:`Hoy no hay recorrido. Corre de ${fmt(t2s(start))} a ${fmt(t2s(end))}.`,vans:[]};
+ const vans=[];PATHS.forEach(({z,o})=>{if(n<o[0].t||n>=o.at(-1).t)return;for(let i=1;i<o.length;i++)if(n<o[i].t){const a=o[i-1],b=o[i],f=(n-a.t)/(b.t-a.t);vans.push({z,pos:{lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f},to:b.name,at:b.time?fmt(b.time):''});break}});
+ if(vans.length)return{vans};
+ if(n<start)return{off:`Las unidades salen desde las ${fmt(t2s(start))}.`,vans:[]};
+ if(n>=end)return{off:'El recorrido de hoy ya terminó.',vans:[]};
+ const nx=PATHS.filter(p=>p.o[0].t>n).sort((a,b)=>a.o[0].t-b.o[0].t)[0];
+ return{off:nx?`Próxima salida: ruta ${nx.z} a las ${fmt(nx.o[0].time)}.`:'Sin unidades en recorrido.',vans:[]}}
+function busSvg(){const s=nowState();return s.vans.filter(v=>!A.zone||A.zone===v.z).map(v=>{const[x,y]=xy(v.pos.lat,v.pos.lon);
+ return `<g class="vbus" style="transform:translate(${x}px,${y}px)"><circle class="pulse" r="16" fill="${COLORES[v.z]}"/><rect x="-22" y="-14" width="44" height="26" rx="7" fill="#fff" stroke="#0b0b0f" stroke-width="3"/><rect x="-22" y="-14" width="44" height="8" rx="4" fill="${COLORES[v.z]}"/><rect x="-15" y="-4" width="9" height="7" rx="2" fill="#0b0b0f"/><rect x="-3" y="-4" width="9" height="7" rx="2" fill="#0b0b0f"/><rect x="9" y="-4" width="7" height="12" rx="2" fill="#2f6bff"/></g>`}).join('')}
+function drawLive(){const s=nowState(),el=$('live');
+ let v=s.vans;if(A.zone)v=v.filter(x=>x.z===A.zone);
+ el.className='live'+(v.length?'':' off');
+ if(!v.length){el.innerHTML=`<i></i><span>${esc(s.off||(A.zone?'La unidad de esta ruta no está en recorrido ahora.':''))}</span>`;return}
+ el.innerHTML=`<i></i><span>En vivo · ${v.map(x=>`${esc(x.z.split(' – ')[0])}: va hacia ${esc(x.to)}${x.at?' ('+esc(x.at)+')':''}`).join(' · ')}<small>Posición estimada según el horario</small></span>`}
+setInterval(()=>{if(step===3){drawMap();drawLive()}},30000);
+function nearest(){if(!A.home)return[];return ups.map(p=>({p,d:km(A.home,p)})).sort((a,b)=>a.d-b.d).slice(0,3)}
+function drawNear(){const n=nearest();$('near').innerHTML=n.length?`<div class="near"><h3>Las 3 paradas más cercanas a ti</h3><p class="hint" style="margin:0">${A.home.exact?'Según tu ubicación exacta':'Según el centro de '+esc(A.mun)+(A.col?' · colonia '+esc(A.col):'')}. Distancia en línea recta.</p>`+n.map((x,i)=>`<button class="opt" data-s="${x.p.id}" style="--c:${COLORES[x.p.route]}"><span><b>${i===0?'<span class="badge">Más cerca</span>':''}${esc(x.p.name)}</b><small><span class="dist">≈ ${x.d<10?x.d.toFixed(1):Math.round(x.d)} km</span> · ${esc(x.p.route)}</small></span><span class="tm">${fmt(x.p.time)}</span></button>`).join('')+`<p class="hint" style="margin:12px 0 0">¿Prefieres otra? Elígela por zona aquí abajo.</p></div>`:''}
+$('near').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;A.stop=b.dataset.s;A.pick=b.dataset.s;A.zone=PARADAS.find(p=>p.id===A.stop).route;ticket()};
+function drawZones(){
+ drawMap();drawLive();drawNear();$('allZ').hidden=!A.zone;
+ $('zones').innerHTML=zonas.map(z=>`<button class="opt zone${A.zone===z?' sel':''}" data-z="${esc(z)}" style="--c:${COLORES[z]||'#ccc'}"><span class="sw"></span><b>${esc(z)}</b><small>${ups.filter(p=>p.route===z).length} paradas · desde ${fmt(ups.find(p=>p.route===z).time)}</small></button>`).join('');
+ $('stops').innerHTML=A.zone?`<div class="tl" style="--c:${COLORES[A.zone]}"><p class="tlh">Paradas de ${esc(A.zone)} · toca la tuya</p><div class="opts" style="margin-top:10px">`+ups.filter(p=>p.route===A.zone).map(p=>`<button class="opt${A.pick===p.id?' sel':''}" data-s="${p.id}"><span><b>${esc(p.name)}</b><small>${A.pick===p.id?'Toca otra vez para elegirla':'La unidad pasa a esta hora'}</small></span><span class="tm">${fmt(p.time)}</span></button>`).join('')+`</div><div class="sedeH">Llegada a la sede ${esc(SEDE)}</div></div>`:'';
+}
+$('allZ').onclick=()=>{A.zone='';A.pick='';drawZones();stagger($('zones'))};
+$('zones').onclick=e=>{const b=e.target.closest('[data-z]');if(!b)return;A.zone=b.dataset.z;A.pick='';drawZones();stagger($('stops'));$('stops').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+$('stops').addEventListener('pointerover',e=>{const b=e.target.closest('[data-s]');if(b&&A.pick!==b.dataset.s){A.pick=b.dataset.s;drawMap()}});
+$('stops').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;
+ A.stop=b.dataset.s;A.pick=b.dataset.s;
+ ticket()};
+
+/* pase de abordar */
+function qrCells(code){let s=0;for(const c of code)s=(s*31+c.charCodeAt(0))>>>0;const r=[];
+ const rnd=()=>(s=(s*1103515245+12345)>>>0)/4294967296;
+ for(let y=0;y<9;y++)for(let x=0;x<9;x++){const corner=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5);const on=corner?(x%6===0||x%6===2||y%6===0||y%6===2||(x%6===1&&y%6===1)):rnd()>.5;if(on)r.push([x,y])}
+ return r}
+const qr=code=>`<svg viewBox="0 0 9 9" fill="#0b0b0f" aria-hidden="true">${qrCells(code).map(([x,y])=>`<rect x="${x}" y="${y}" width="1" height="1"/>`).join('')}</svg>`;
+function confetti(){if(reduce)return;const c=$('conf'),cols=['#f5c33b','#0b0b0f','#2f6bff','#8ecbff','#f5c33b'];c.innerHTML=Array.from({length:34},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${Math.random()*.6}s;transform:rotate(${Math.random()*180}deg)"></i>`).join('');setTimeout(()=>c.innerHTML='',3200)}
+
+/* dibuja el pase como imagen PNG */
+let passBlob=null;
+/* QR real con la liga de la parada */
+let QRLIB=null;
+function ensureQR(){if(QRLIB)return QRLIB;QRLIB=new Promise(ok=>{if(window.qrcode)return ok(true);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=()=>ok(!!window.qrcode);s.onerror=()=>ok(false);document.head.appendChild(s);setTimeout(()=>ok(!!window.qrcode),6000)});return QRLIB}
+function qrM(text){try{if(!window.qrcode||!text)return null;const q=qrcode(0,'M');q.addData(text);q.make();const n=q.getModuleCount();return{n,dark:(r,c)=>q.isDark(r,c)}}catch(e){return null}}
+function qrSvgReal(text){const Q=qrM(text);if(!Q)return'';let p='';for(let r=0;r<Q.n;r++)for(let c=0;c<Q.n;c++)if(Q.dark(r,c))p+=`M${c} ${r}h1v1h-1z`;return `<svg viewBox="-1 -1 ${Q.n+2} ${Q.n+2}" aria-hidden="true" shape-rendering="crispEdges"><rect x="-1" y="-1" width="${Q.n+2}" height="${Q.n+2}" fill="#fff"/><path d="${p}" fill="#0b0b0f"/></svg>`}
+async function drawPass(info){
+ await ensureQR();
+ try{await document.fonts.load('900 80px Outfit');await document.fonts.load('700 40px Outfit')}catch(e){}
+ const W=1080,H=1520,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const F=(w,s)=>`${w} ${s}px Outfit, "Nunito Sans", system-ui, sans-serif`;
+ const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect(X,Y,w,h,r)};
+ const fit=(t,w,s,max)=>{let z=s;x.font=F(w,z);while(x.measureText(t).width>max&&z>24){z-=2;x.font=F(w,z)}return z};
+ const g0=x.createLinearGradient(0,0,0,H);g0.addColorStop(0,'#f4f5f7');g0.addColorStop(1,'#e6e8ee');x.fillStyle=g0;x.fillRect(0,0,W,H);
+ x.fillStyle='#0b0b0f';x.font=F(800,46);x.fillText('Pase de abordar',70,100);
+ rr(W-250,52,180,64,32);x.fill();x.fillStyle='#f5c33b';x.font=F(800,34);x.textAlign='center';x.fillText(SEDE,W-160,96);x.textAlign='left';
+ // tarjeta
+ x.save();rr(60,150,960,1220,48);x.clip();x.fillStyle='#fff';x.fillRect(60,150,960,1220);const g1=x.createLinearGradient(60,150,1020,770);g1.addColorStop(0,'#0b0b0f');g1.addColorStop(.45,'#0b0b0f');g1.addColorStop(1,'#13306f');x.fillStyle=g1;x.fillRect(60,150,960,620);
+ x.fillStyle='rgba(245,195,59,.06)';x.beginPath();x.arc(1000,150,240,0,7);x.fill();x.restore();
+ x.fillStyle='#c7c9d1';x.font=F(600,38);x.fillText('La unidad pasa a las',120,250);x.fillStyle='#f5c33b';
+ x.font=F(900,fit(info.time,900,200,840));x.fillText(info.time,112,450);
+ x.fillStyle='#fff';fit(info.stop,700,64,840);x.fillText(info.stop,120,560);
+ x.font=F(700,36);const cw=x.measureText(info.count).width+60;x.fillStyle='#f5c33b';rr(120,610,cw,66,33);x.fill();x.fillStyle='#0b0b0f';x.fillText(info.count,150,656);
+ // corte
+ x.fillStyle='#edeef2';x.beginPath();x.arc(60,770,34,0,7);x.arc(1020,770,34,0,7);x.fill();
+ x.strokeStyle='#dcdee5';x.lineWidth=5;x.setLineDash([22,16]);x.beginPath();x.moveTo(120,770);x.lineTo(960,770);x.stroke();x.setLineDash([]);
+ // datos
+ const cell=(lbl,val,X,Y,dot)=>{x.fillStyle='#757885';x.font=F(700,32);x.fillText(lbl,X,Y);x.fillStyle='#0b0b0f';let vx=X;
+  if(dot){x.fillStyle=dot;x.beginPath();x.arc(X+14,Y+46,14,0,7);x.fill();x.fillStyle='#0b0b0f';vx+=40}
+  fit(val,700,44,400-(vx-X));x.fillText(val,vx,Y+62)};
+ cell('Día',info.day,120,860);cell('Llega a tu parada',info.arrive,570,860);
+ cell('Ruta',info.route,120,1000,info.color);cell('Entrevista en','Sede '+SEDE,570,1000);
+ // código
+ x.fillStyle='#fff';x.strokeStyle='#0b0b0f';x.lineWidth=4;rr(120,1130,190,190,18);x.fill();x.stroke();
+ x.fillStyle='#0b0b0f';const Q=qrM(info.map);if(Q){const ms=164/Q.n;for(let r=0;r<Q.n;r++)for(let c=0;c<Q.n;c++)if(Q.dark(r,c))x.fillRect(133+c*ms,1143+r*ms,ms+.4,ms+.4)}else qrCells(info.code).forEach(([a,b])=>x.fillRect(135+a*17.8,1145+b*17.8,18.4,18.4));
+ x.fillStyle='#757885';x.font=F(700,32);x.fillText('Tu código',350,1185);
+ x.fillStyle='#0b0b0f';x.font=F(800,52);x.fillText(info.code.toUpperCase(),350,1250);
+ x.fillStyle='#757885';x.font=F(700,30);x.fillText(Q?'Escanéalo para abrir tu parada':'Muéstralo al subir',350,1296);if(Q){x.fillText('en Google Maps',350,1334)}
+ // pie
+ x.fillStyle='#0b0b0f';x.font=F(800,38);x.textAlign='center';x.fillText(info.name,W/2,1440);
+ fit('Llega 10 minutos antes · lleva tus documentos en copia o digital',700,30,940);x.fillText('Llega 10 minutos antes · lleva tus documentos en copia o digital',W/2,1490);
+ return new Promise(r=>c.toBlob(b=>r(b),'image/png'));
+}
+
+function ticket(fx=true){
+ if(fx){A.waSent=false;A.done=false}
+ const s=PARADAS.find(p=>p.id===A.stop);
+ const code=`${A.stop}-${A.date.replace(/-/g,'')}`;
+ const [y,m,d]=A.date.split('-').map(Number),t=new Date(),dd=Math.round((new Date(y,m-1,d)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+ const count=dd===0?'Es hoy':dd===1?'Es mañana':'Faltan '+dd+' días';
+ const dayTxt=A.dateTxt.replace(/^./,c=>c.toUpperCase());
+ const msg=`Hola, confirmo mi transporte a la entrevista en ${SEDE}. Te comparto mi pase de abordar.\nParada: ${s.name} – ${fmt(s.time)}\nUbicación de mi parada: ${s.map}\nNombre: ${A.name}\nCelular: ${A.tel}\nVivo en: ${A.mun||''}${A.col?', colonia '+A.col:''}\nDía: ${A.dateTxt} (${A.date})\nCódigo: ${code}`;
+ const wa=/^\d{10,13}$/.test(WHATSAPP);
+ $('s5').innerHTML=`<h2 style="margin-bottom:6px">¡Listo, ${esc(A.name.split(' ')[0])}!</h2><p class="hint">Este es tu pase de abordar. Mándalo por WhatsApp para apartar tu lugar.</p>
+ <div id="passWrap"><div class="pass"><div class="top"><small>La unidad pasa a las</small><div class="big">${fmt(s.time)}</div><div class="pl">${esc(s.name)}</div><span class="count">${count}</span></div>
+ <div class="cut"></div>
+ <dl><div><dt>Día</dt><dd>${esc(dayTxt)}</dd></div><div><dt>Llega a tu parada</dt><dd>${fmt(minus(s.time,10))}</dd></div><div><dt>Ruta</dt><dd><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${COLORES[s.route]};margin-inline-end:6px"></span>${esc(s.route)}</dd></div><div><dt>Entrevista en</dt><dd>Sede ${esc(SEDE)}</dd></div></dl>
+ <div class="code"><a id="qrBox" href="${esc(s.map)}" target="_blank" rel="noopener" aria-label="Abrir mi parada en Google Maps">${qr(code)}</a><p>Tu código<b>${esc(code.toUpperCase())}</b><span id="qrTxt">Muéstralo al subir</span></p></div></div></div>
+ <p class="hint" id="saveHint" style="text-align:center;margin:10px 0 0">Mantén presionada la imagen para guardarla.</p>
+ ${wa?`<ol class="how"><li><b>Toca “Enviar mi pase por WhatsApp”.</b> El mensaje ya lleva la ubicación de tu parada.</li><li><b>Adjunta la imagen de tu pase</b> con el clip o la cámara (o pégala si tu celular la copió) y envía.</li></ol>
+ <a class="btn wa" id="waBtn" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar mi pase por WhatsApp</a><p class="hint" id="waMsg" style="text-align:center;margin:8px 0 0"></p>`:`<p class="hint" style="margin-top:14px"><b>Guarda la imagen</b> y mándala a tu reclutador.</p>`}
+ <a class="btn" href="${esc(s.map)}" target="_blank" rel="noopener">Cómo llegar a mi parada</a>
+ <ul class="tips"><li>Llega 10 minutos antes: la unidad no puede esperar.</li><li>Lleva tus documentos en copia o digital.</li><li>Si no ha pasado 10 minutos después de la hora, escríbenos.</li></ul>
+ <button class="go" type="button" id="finish" style="margin-top:22px">Terminar</button>
+ <button class="back" id="again">Cambiar mis datos</button>
+ <div class="sheet" id="sheet" hidden><div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <h3 id="shT">¿Ya enviaste tu pase por WhatsApp?</h3>
+  <p class="hint">Sin tu mensaje no podemos apartar tu lugar en la unidad.</p>
+  ${wa?`<a class="btn wa" id="waBtn2" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Enviar mi pase por WhatsApp</a>`:''}
+  <button class="btn" type="button" id="shDone" style="width:100%">Ya lo envié</button>
+  <button class="back" type="button" id="shBack" style="width:100%">Regresar a mi pase</button>
+ </div></div>`;
+ go(5);$('again').onclick=()=>{go(1);showQ(1)};if(fx)confetti();
+ const thanks=()=>{$('sheet').hidden=true;A.done=true;save();
+  $('s6').innerHTML=`<div class="bye"><div class="okc" aria-hidden="true">✓</div><h2>¡Gracias, ${esc(A.name.split(' ')[0])}!</h2><p class="big2">No faltes.</p>
+   <p class="hint">Te esperamos el <b>${esc(A.dateTxt)}</b> a las <b>${fmt(s.time)}</b> en <b>${esc(s.name)}</b>. Llega 10 minutos antes y lleva tus documentos en copia o digital.</p>
+   <button class="go" type="button" id="closeP">Cerrar página</button><p class="hint" id="closeMsg" style="text-align:center;margin-top:12px"></p>
+   <button class="back" type="button" id="seePass">Ver mi pase otra vez</button></div>`;
+  go(6);$('seePass').onclick=()=>go(5);
+  $('closeP').onclick=()=>{try{sessionStorage.removeItem('cand')}catch(e){}try{window.close()}catch(e){}setTimeout(()=>{$('closeMsg').textContent='Listo. Ya puedes cerrar esta pestaña.'},350)};
+  if(!reduce)confetti()};
+ document.querySelectorAll('body > #sheet').forEach(e=>e.remove());document.body.appendChild($('sheet'));
+ $('finish').onclick=()=>{if(A.waSent)thanks();else{$('sheet').hidden=false;($('waBtn2')||$('shDone')).focus()}};
+ $('shDone').onclick=thanks;$('shBack').onclick=()=>{$('sheet').hidden=true};
+ $('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').hidden=true};
+ const w2=$('waBtn2');if(w2)w2.addEventListener('click',()=>{A.waSent=true;save();setTimeout(thanks,600)});
+ passBlob=null;
+ ensureQR().then(ok=>{const sv=ok&&qrSvgReal(s.map);if(sv&&$('qrBox')){$('qrBox').innerHTML=sv;$('qrTxt').textContent='Escanéalo para abrir tu parada en Google Maps'}});
+ drawPass({map:s.map,time:fmt(s.time),stop:s.name,count,day:dayTxt,arrive:fmt(minus(s.time,10)),route:s.route,color:COLORES[s.route],code,name:A.name}).then(b=>{
+  if(!b)return;passBlob=b;const url=URL.createObjectURL(b);
+  $('passWrap').innerHTML=`<img class="passimg" src="${url}" alt="Pase de abordar: ${esc(A.name)}, ${esc(dayTxt)}, ${esc(s.name)} a las ${fmt(s.time)}, código ${esc(code.toUpperCase())}">`;
+ }).catch(()=>{$('saveHint').textContent='Toma captura de pantalla de tu pase.'});
+ const wb=$('waBtn');if(wb)wb.addEventListener('click',()=>{A.waSent=true;save();
+  if(passBlob&&navigator.clipboard&&window.ClipboardItem){navigator.clipboard.write([new ClipboardItem({'image/png':passBlob})]).then(()=>{$('waMsg').textContent='Tu pase se copió: en el chat mantén presionado y elige Pegar.'}).catch(()=>{$('waMsg').textContent='Adjunta la imagen que guardaste de tu pase.'})}
+  else $('waMsg').textContent='Adjunta la imagen que guardaste de tu pase.'});
+}
+
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>go(+b.dataset.back));
+$('cedis').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;A.cedis=b.dataset.c;$('cedisBadge').textContent=A.cedis;
+ if(A.cedis==='XEM03'){go(7)}else{go(1);showQ(1)}};
+$('toSC01').onclick=()=>{A.cedis='SC01';$('cedisBadge').textContent='SC01';go(1);showQ(1)};
+go(0);
+
+/* recuperar si se recarga */
+try{const x=JSON.parse(sessionStorage.getItem('cand')||'null');if(x&&x.A){Object.assign(A,x.A);if(A.name){$('nm').value=A.name;$('tel').value=A.tel||'';$('col').value=A.col||'';checkName();checkTel();clearTimeout(telT);if(A.mun&&(MUNICIPIOS.some(m=>m[0]===A.mun)||A.mun==='Otro municipio'))pick(A.mun)}
+ if((x.step===5||x.step===6)&&A.stop&&A.date&&PARADAS.some(p=>p.id===A.stop)){ticket(false);if(x.step===6&&A.done)$('finish').click()}else if(x.step===7){go(7)}else if(x.step>1&&x.step<5&&A.name){go(Math.min(x.step,A.date?3:2,3));if(A.date)drawZones()}else if(x.step===1&&A.cedis){go(1)}if(A.cedis)$('cedisBadge').textContent=A.cedis}}catch(e){}
+}
+</script>
+</body>
+</html>
